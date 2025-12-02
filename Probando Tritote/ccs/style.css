@@ -1,0 +1,38 @@
+/* Definición de colores custom para Tritote */
+:root {
+    --color-primary: #C9A664; /* Dorado/Ocre principal */
+    --color-primary-dark: #b3955d;
+}
+
+/* Estilo general del body (fondo suave) */
+body {
+    background-color: #f7f7f7; 
+}
+
+/* Pequeñas reglas extra para transiciones y comportamiento del Sidebar */
+aside { transition: transform .3s ease-in-out; }
+.hidden-on-mobile { transform: translateX(-100%); }
+.visible-on-mobile { transform: translateX(0); }
+
+@media (min-width: 768px) {
+    .hidden-on-mobile { transform: translateX(0); }
+}
+
+/* ESTILO para FOCO de TECLADO (ACCESIBILIDAD) */
+.focus-ring:focus {
+    outline: 2px solid var(--color-primary); /* Anillo de foco usando el color primario */
+    outline-offset: 2px;
+    border-color: var(--color-primary);
+}
+
+/* Estilo para el ojo de la contraseña */
+.password-toggle {
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* Estilo para ajustar la imagen del logo en el sidebar (mantengo la clase por si se usa en el futuro) */
+.sidebar-logo-img {
+    max-width: 100%;
+    height: auto;
+}

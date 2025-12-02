@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tritote Nicaragua - Sistema de Gestión</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="../css/style.css"> 
+    
+    <script type="module">
+        import { createIcons, icons } from 'https://unpkg.com/lucide@latest';
+        createIcons({ icons });
+    </script>
+</head>
+
+<body class="min-h-screen">
+    
+    <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+        <div class="w-full max-w-sm">
+            <div class="text-center mb-8">
+                <div class="h-16 w-16 mx-auto rounded-xl bg-gradient-to-br from-[#D4B996] to-[#C9A664] flex items-center justify-center shadow-lg">
+                    <i data-lucide="moon" class="h-8 w-8 text-white fill-white"></i> 
+                </div>
+                
+                <h1 class="text-2xl font-semibold text-gray-800 mt-4">Tritote Nicaragua</h1>
+                <p class="text-sm text-gray-500">Sistema de Gestión de Pedidos</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-2xl shadow-gray-200 border border-gray-100/50">
+                <h2 class="text-xl font-medium text-gray-800 mb-6">Iniciar Sesión</h2>
+                <p class="text-sm text-gray-500 mb-6">Ingresa tus credenciales para acceder al sistema</p>
+
+                <form id="login-form" onsubmit="simulateLogin(); return false;" class="space-y-4">
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="tu@email.com"
+                                value="admin@tritote.com.ni"
+                                tabindex="1"
+                                class="focus-ring w-full border border-gray-300 rounded-lg p-3 pr-10 text-gray-800 placeholder-gray-400 focus:border-[#C9A664] transition-all"
+                                required
+                            >
+                            <i data-lucide="mail" class="absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="********"
+                                value="admin123"
+                                tabindex="2"
+                                class="focus-ring w-full border border-gray-300 rounded-lg p-3 pr-10 text-gray-800 placeholder-gray-400 focus:border-[#C9A664] transition-all"
+                                required
+                            >
+                            <button type="button" id="togglePassword" aria-label="Mostrar contraseña" class="absolute right-3 top-1/2 transform -translate-y-1/2 password-toggle text-gray-400 hover:text-gray-600 p-0.5 rounded-full focus:outline-none focus:ring-2 focus:ring-[#C9A664]">
+                                <i data-lucide="eye" id="eyeIcon" class="h-5 w-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button
+                        type="submit"
+                        tabindex="3"
+                        class="focus-ring w-full mt-6 py-3 rounded-lg text-white font-semibold shadow-md transition-all duration-200 bg-[#C9A664] hover:bg-[#b3955d]"
+                    >
+                        Iniciar Sesión
+                    </button>
+                </form>
+            </div>
+
+            <div class="mt-6 bg-white p-4 rounded-xl shadow-lg border border-gray-100/50">
+                <h3 class="text-sm font-semibold text-gray-700 mb-2">Usuarios de prueba:</h3>
+                <div class="grid grid-cols-2 text-xs text-gray-600 gap-1">
+                    <div>admin@tritote.com.ni</div>
+                    <div class="font-mono text-right">admin123</div>
+                    
+                    <div>vendedor@tritote.com.ni</div>
+                    <div class="font-mono text-right">vendedor123</div>
+                    
+                    <div>analista@tritote.com.ni</div>
+                    <div class="font-mono text-right">analista123</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="app-container" class="hidden min-h-screen flex w-full bg-gray-50">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-20 w-72 border-r border-gray-200 flex flex-col bg-white md:sticky md:visible-on-mobile hidden-on-mobile">
+            <div id="sidebar-overlay" class="absolute inset-0 bg-black/50 md:hidden z-10 hidden"></div>
+            
+            <div class="p-4 border-b z-20 bg-white">
+                <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-lg bg-gradient-to-br from-[#C9A664] to-[#D4B996] flex items-center justify-center shadow-lg">
+                        <div class="text-white font-bold text-xl leading-none -mt-1">T</div>
+                    </div>
+                    <div>
+                        <h2 class="font-semibold text-lg">Tritote Nicaragua</h2>
+                        <p class="text-xs text-gray-500">Sistema de Gestión</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="flex-1 overflow-y-auto p-4 space-y-2 z-20 bg-white" role="navigation">
+                <ul class="space-y-1">
+                    <li>
+                        <button data-view="dashboard" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded font-medium transition-colors text-gray-600 hover:bg-gray-100 hover:text-gray-900" aria-pressed="false">
+                            <i data-lucide="layout-dashboard" class="h-5 w-5"></i>
+                            <span>Dashboard</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-view="orders" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors">
+                            <i data-lucide="shopping-cart" class="h-5 w-5"></i>
+                            <span>Pedidos</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-view="products" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors">
+                            <i data-lucide="package" class="h-5 w-5"></i>
+                            <span>Productos</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-view="customers" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors">
+                            <i data-lucide="users" class="h-5 w-5"></i>
+                            <span>Clientes</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-view="reports" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors">
+                            <i data-lucide="bar-chart-3" class="h-5 w-5"></i>
+                            <span>Reportes</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button data-view="users" tabindex="0" class="sidebar-item focus-ring w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 hover:text-gray-900 transition-colors">
+                            <i data-lucide="settings" class="h-5 w-5"></i>
+                            <span>Configuración</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="p-4 border-t z-20 bg-white">
+                <div class="flex items-center gap-3">
+                    <div id="avatar" class="h-10 w-10 rounded-full bg-[#C9A664] flex items-center justify-center text-white text-base font-semibold">U</div>
+                    <div class="flex-1 min-w-0">
+                        <p id="userName" class="text-sm font-semibold truncate">Usuario Demo</p>
+                        <p id="userRole" class="text-xs text-gray-500">Administrador</p>
+                    </div>
+                    <button id="userMenuToggle" tabindex="0" aria-label="Opciones de usuario" class="focus-ring p-1 rounded-full text-gray-500 hover:text-gray-900 transition-colors">
+                           <i data-lucide="more-vertical" class="h-5 w-5"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto min-h-screen">
+            <header class="border-b sticky top-0 bg-white z-10 shadow-sm">
+                <div class="flex h-16 items-center gap-4 px-6">
+                    <button id="sidebarToggle" tabindex="0" class="focus-ring p-2 rounded hover:bg-gray-100 md:hidden transition-colors" aria-label="Mostrar menú">
+                        <i data-lucide="menu" class="h-6 w-6 text-gray-700"></i>
+                    </button>
+                    <div class="flex-1">
+                        <h1 id="currentViewTitle" class="text-xl font-semibold text-gray-800">Dashboard</h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div class="text-sm text-gray-500 hidden sm:block" id="dateNow"></div>
+                        <button tabindex="0" aria-label="Notificaciones" class="focus-ring p-2 rounded hover:bg-gray-100 text-gray-600 transition-colors">
+                            <i data-lucide="bell" class="h-5 w-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div id="content" class="p-4 sm:p-6 lg:p-8">
+                
+                <section id="dashboardView" data-title="Dashboard" class="view-section">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+                        <div class="flex items-center gap-3 flex-wrap">
+                            <input type="date" tabindex="0" class="focus-ring border rounded px-3 py-2 text-sm text-gray-600">
+                            <button tabindex="0" class="focus-ring bg-[#C9A664] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#b3955d] transition-colors shadow-md">
+                                <i data-lucide="plus" class="h-4 w-4 inline-block mr-1"></i>
+                                Crear Pedido
+                            </button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-sm font-medium text-gray-500">Ventas (Hoy)</h3>
+                                <i data-lucide="dollar-sign" class="h-6 w-6 text-green-500 p-1 rounded-full bg-green-50"></i>
+                            </div>
+                            <p class="text-3xl font-bold mt-2 text-gray-900">$1,234.<span class="text-xl font-normal">00</span></p>
+                            <p class="text-xs mt-1 text-green-500">+10.5% vs Ayer</p>
+                        </div>
+                        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-sm font-medium text-gray-500">Pedidos (Hoy)</h3>
+                                <i data-lucide="package" class="h-6 w-6 text-blue-500 p-1 rounded-full bg-blue-50"></i>
+                            </div>
+                            <p class="text-3xl font-bold mt-2 text-gray-900">12</p>
+                            <p class="text-xs mt-1 text-red-500">-2.1% vs Ayer</p>
+                        </div>
+                        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-sm font-medium text-gray-500">Clientes Nuevos</h3>
+                                <i data-lucide="user-plus" class="h-6 w-6 text-purple-500 p-1 rounded-full bg-purple-50"></i>
+                            </div>
+                            <p class="text-3xl font-bold mt-2 text-gray-900">2</p>
+                            <p class="text-xs mt-1 text-green-500">+50% vs Semana pasada</p>
+                        </div>
+                        <div class="p-5 bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                            <div class="flex justify-between items-start">
+                                <h3 class="text-sm font-medium text-gray-500">Prod. Más Vendido</h3>
+                                <i data-lucide="award" class="h-6 w-6 text-yellow-500 p-1 rounded-full bg-yellow-50"></i>
+                            </div>
+                            <p class="text-xl font-bold mt-2 truncate" title="Tote Bag Clásico (Lienzo)">Tote Bag Clásico (Lienzo)</p>
+                            <p class="text-xs mt-1 text-gray-500">25 unidades vendidas</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <h2 class="font-semibold text-lg mb-4">Últimos Pedidos</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                        <tr>
+                                            <th class="py-3 px-4 rounded-tl-lg">ID</th>
+                                            <th class="py-3 px-4">Cliente</th>
+                                            <th class="py-3 px-4">Total</th>
+                                            <th class="py-3 px-4 rounded-tr-lg">Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-100">
+                                        <tr>
+                                            <td class="py-3 px-4 font-medium">#1028</td>
+                                            <td class="py-3 px-4">Sofía Bravo</td>
+                                            <td class="py-3 px-4 font-mono">$15.00</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">En ruta</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-3 px-4 font-medium">#1027</td>
+                                            <td class="py-3 px-4">Miguel Díaz</td>
+                                            <td class="py-3 px-4 font-mono">$50.00</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-700">Pendiente</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 font-medium">#1026</td>
+                                            <td class="py-3 px-4">Elena Rivas</td>
+                                            <td class="py-3 px-4 font-mono">$30.00</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Entregado</span>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-3 px-4 font-medium">#1025</td>
+                                            <td class="py-3 px-4">Pedro López</td>
+                                            <td class="py-3 px-4 font-mono">$25.00</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-700">Pendiente</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-3 px-4 font-medium">#1024</td>
+                                            <td class="py-3 px-4">María Pérez</td>
+                                            <td class="py-3 px-4 font-mono">$40.00</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">En ruta</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mt-4 text-right">
+                                <button tabindex="0" class="focus-ring text-sm text-[#C9A664] hover:underline p-1 rounded">Ver todos los pedidos</button>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <h2 class="font-semibold text-lg mb-4">Ventas por Mes</h2>
+                            <div class="h-64 flex items-center justify-center text-gray-400 border border-dashed rounded-lg bg-gray-50/50">
+                                <svg class="w-full h-full p-4" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="translate(0, 100) scale(1, -1)">
+                                        <rect x="0" y="0" width="100" height="1" fill="#e5e7eb" transform="scale(1, -1) translate(0, -100)"/>
+
+                                        <rect x="5" y="0" width="10" height="27.7" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Ene: $5k"/>
+                                        <rect x="22" y="0" width="10" height="44.4" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Feb: $8k"/>
+                                        <rect x="39" y="0" width="10" height="66.6" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Mar: $12k"/>
+                                        <rect x="56" y="0" width="10" height="55.5" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Abr: $10k"/>
+                                        <rect x="73" y="0" width="10" height="83.3" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="May: $15k"/>
+                                        <rect x="90" y="0" width="10" height="100" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Jun: $18k"/>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="ordersView" data-title="Gestión de Pedidos" class="hidden view-section">
+                    <div class="flex items-center justify-between mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800">Gestión de Pedidos</h1>
+                        <button tabindex="0" class="focus-ring bg-[#C9A664] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#b3955d] transition-colors shadow-md">
+                            <i data-lucide="plus" class="h-4 w-4 inline-block mr-1"></i>
+                            Nuevo Pedido
+                        </button>
+                    </div>
+                    
+                    <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-4 gap-4 flex-wrap">
+                            <input type="text" tabindex="0" placeholder="Buscar por ID o cliente..." class="focus-ring border rounded px-3 py-2 text-sm w-full max-w-xs">
+                            <button tabindex="0" class="focus-ring px-3 py-2 border rounded text-sm hover:bg-gray-50">Filtros <i data-lucide="filter" class="h-4 w-4 inline-block ml-1"></i></button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="py-3 px-4">ID</th>
+                                        <th class="py-3 px-4">Fecha</th>
+                                        <th class="py-3 px-4">Cliente</th>
+                                        <th class="py-3 px-4">Productos</th>
+                                        <th class="py-3 px-4">Total</th>
+                                        <th class="py-3 px-4">Estado</th>
+                                        <th class="py-3 px-4">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="py-3 px-4 font-medium">#1032</td><td class="py-3 px-4">4 Dic 2025</td><td class="py-3 px-4">Andrea Soto</td><td class="py-3 px-4">1x Tote Premium</td><td class="py-3 px-4 font-mono">$25.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-700">Pendiente</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">#1031</td><td class="py-3 px-4">4 Dic 2025</td><td class="py-3 px-4">Javier Ruíz</td><td class="py-3 px-4">3x Mini Tote</td><td class="py-3 px-4 font-mono">$30.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700">En ruta</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr><td class="py-3 px-4 font-medium">#1030</td><td class="py-3 px-4">3 Dic 2025</td><td class="py-3 px-4">Sofía Bravo</td><td class="py-3 px-4">1x Tote Clásico, 1x Tote Playa</td><td class="py-3 px-4 font-mono">$35.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Entregado</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">#1029</td><td class="py-3 px-4">Miguel Díaz</td><td class="py-3 px-4">2x Tote Edición Limitada</td><td class="py-3 px-4 font-mono">$100.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-700">Pendiente</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr><td class="py-3 px-4 font-medium">#1028</td><td class="py-3 px-4">2 Dic 2025</td><td class="py-3 px-4">Elena Rivas</td><td class="py-3 px-4">4x Tote Reversible</td><td class="py-3 px-4 font-mono">$60.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Entregado</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">#1027</td><td class="py-3 px-4">Carlos Gutiérrez</td><td class="py-3 px-4">1x Tote Premium</td><td class="py-3 px-4 font-mono">$25.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-yellow-50 px-2 py-0.5 text-xs font-medium text-yellow-700">Pendiente</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                    <tr><td class="py-3 px-4 font-medium">#1026</td><td class="py-3 px-4">María Pérez</td><td class="py-3 px-4">2x Tote Clásico</td><td class="py-3 px-4 font-mono">$30.00</td><td class="py-3 px-4"><span class="inline-flex items-center rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Entregado</span></td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver Detalle</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="productsView" data-title="Productos" class="hidden view-section">
+                    <div class="flex items-center justify-between mb-6">
+                        <h1 class="text-3xl font-bold text-gray-800">Productos</h1>
+                        <button tabindex="0" class="focus-ring bg-[#C9A664] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-[#b3955d] transition-colors shadow-md">
+                            <i data-lucide="plus" class="h-4 w-4 inline-block mr-1"></i>
+                            Agregar Producto
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        
+                        <div class="p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <div class="h-36 mb-3 flex items-center justify-center rounded-lg overflow-hidden bg-white">
+                                <img src="https://blacksheep.pe/wp-content/uploads/2022/08/AGZHueso_11-1-scaled.jpg" 
+                                        alt="Tote Bag Clásico (Lienzo)" class="object-contain w-full h-full rounded-lg hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">Tote Bag Clásico (Lienzo)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Stock: 450 unds. | SKU: TBCL450</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <p class="text-lg font-bold text-[#C9A664]">$15.00</p>
+                                <button tabindex="0" class="focus-ring text-sm text-gray-500 hover:text-[#C9A664] transition-colors p-1 rounded">Editar</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <div class="h-36 mb-3 flex items-center justify-center rounded-lg overflow-hidden bg-white">
+                                <img src="https://aftertaste.co.in/wp-content/uploads/2024/02/Red_Premium_tote_bag.png" 
+                                        alt="Tote Bag Premium (Negro)" class="object-contain w-full h-full rounded-lg hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">Tote Bag Premium (Negro)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Stock: 120 unds. | SKU: TBPN120</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <p class="text-lg font-bold text-[#C9A664]">$25.00</p>
+                                <button tabindex="0" class="focus-ring text-sm text-gray-500 hover:text-[#C9A664] transition-colors p-1 rounded">Editar</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <div class="h-36 mb-3 flex items-center justify-center rounded-lg overflow-hidden bg-white">
+                                <img src="https://m.media-amazon.com/images/I/61aHGUhWkuL._AC_UY1000_.jpg" 
+                                        alt="Mini Tote Bag (Colores)" class="object-contain w-full h-full rounded-lg hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">Mini Tote Bag (Colores)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Stock: 80 unds. | SKU: MTBC080</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <p class="text-lg font-bold text-[#C9A664]">$10.00</p>
+                                <button tabindex="0" class="focus-ring text-sm text-gray-500 hover:text-[#C9A664] transition-colors p-1 rounded">Editar</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <div class="h-36 mb-3 flex items-center justify-center rounded-lg overflow-hidden bg-white">
+                                <img src="https://i5.walmartimages.com.mx/gr/images/product-images/img_large/00695559981138L.jpg" 
+                                        alt="Tote Bag de Playa (Rayas)" class="object-contain w-full h-full rounded-lg hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">Tote Bag de Playa (Rayas)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Stock: 250 unds. | SKU: TBPR250</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <p class="text-lg font-bold text-[#C9A664]">$20.00</p>
+                                <button tabindex="0" class="focus-ring text-sm text-gray-500 hover:text-[#C9A664] transition-colors p-1 rounded">Editar</button>
+                            </div>
+                        </div>
+
+                           <div class="p-4 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <div class="h-36 mb-3 flex items-center justify-center rounded-lg overflow-hidden bg-white">
+                                <img src="https://i.etsystatic.com/18518086/r/il/d58255/6176704312/il_800x800.6176704312_jryq.jpg" 
+                                        alt="Tote Bag Reversible (2 en 1)" class="object-contain w-full h-full rounded-lg hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <h3 class="font-semibold text-gray-800 truncate">Tote Bag Reversible (2 en 1)</h3>
+                            <p class="text-sm text-gray-500 mt-1">Stock: 180 unds. | SKU: TBRV180</p>
+                            <div class="flex justify-between items-center mt-3">
+                                <p class="text-lg font-bold text-[#C9A664]">$35.00</p>
+                                <button tabindex="0" class="focus-ring text-sm text-gray-500 hover:text-[#C9A664] transition-colors p-1 rounded">Editar</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="customersView" data-title="Clientes" class="hidden view-section">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Clientes</h1>
+                    
+                    <div class="p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                        <div class="flex justify-between items-center mb-4 gap-4 flex-wrap">
+                            <input type="text" tabindex="0" placeholder="Buscar por nombre o email..." class="focus-ring border rounded px-3 py-2 text-sm w-full max-w-sm">
+                            <button tabindex="0" class="focus-ring px-3 py-2 border rounded text-sm hover:bg-gray-50">Filtros <i data-lucide="filter" class="h-4 w-4 inline-block ml-1"></i></button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm whitespace-nowrap">
+                                <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                    <tr>
+                                        <th class="py-3 px-4">ID</th>
+                                        <th class="py-3 px-4">Nombre</th>
+                                        <th class="py-3 px-4">Email</th>
+                                        <th class="py-3 px-4">Pedidos</th>
+                                        <th class="py-3 px-4">Total Gastado</th>
+                                        <th class="py-3 px-4">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-100">
+                                    <tr><td class="py-3 px-4 font-medium">C001</td><td class="py-3 px-4">Juan Pérez</td><td class="py-3 px-4 truncate">juan.perez@example.com</td><td class="py-3 px-4">5</td><td class="py-3 px-4 font-mono">$180.50</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">C002</td><td class="py-3 px-4">Ana Soto</td><td class="py-3 px-4 truncate">ana.soto@mail.com</td><td class="py-3 px-4">12</td><td class="py-3 px-4 font-mono">$450.00</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                    <tr><td class="py-3 px-4 font-medium">C003</td><td class="py-3 px-4">Luis Martínez</td><td class="py-3 px-4 truncate">luis.martinez@corp.ni</td><td class="py-3 px-4">1</td><td class="py-3 px-4 font-mono">$25.99</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">C004</td><td class="py-3 px-4">Sofía Bravo</td><td class="py-3 px-4 truncate">sofia.bravo@mail.com</td><td class="py-3 px-4">8</td><td class="py-3 px-4 font-mono">$290.00</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                    <tr><td class="py-3 px-4 font-medium">C005</td><td class="py-3 px-4">Miguel Díaz</td><td class="py-3 px-4 truncate">miguel@diaz.net</td><td class="py-3 px-4">3</td><td class="py-3 px-4 font-mono">$110.00</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                    <tr class="bg-gray-50"><td class="py-3 px-4 font-medium">C006</td><td class="py-3 px-4">Elena Rivas</td><td class="py-3 px-4 truncate">elena.rivas@pedido.org</td><td class="py-3 px-4">6</td><td class="py-3 px-4 font-mono">$195.00</td><td class="py-3 px-4"><button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Ver</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="reportsView" data-title="Reportes" class="hidden view-section">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Reportes y Análisis</h1>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                        <div class="lg:col-span-1 p-6 bg-white border border-gray-200 rounded-xl shadow-sm h-full">
+                            <h2 class="text-lg font-semibold mb-4 border-b pb-2">Generar Nuevo Reporte</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="report-type">Tipo de Reporte</label>
+                                    <select tabindex="0" id="report-type" class="focus-ring w-full border rounded px-3 py-2 text-sm text-gray-600">
+                                        <option>Ventas por Producto</option>
+                                        <option>Pedidos por Mes</option>
+                                        <option>Clientes Top</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1" for="start-date">Rango de Fechas</label>
+                                    <div class="flex gap-2">
+                                        <input type="date" tabindex="0" id="start-date" class="focus-ring border rounded px-3 py-2 text-sm w-1/2">
+                                        <input type="date" tabindex="0" id="end-date" class="focus-ring border rounded px-3 py-2 text-sm w-1/2">
+                                    </div>
+                                </div>
+                                <button tabindex="0" class="focus-ring w-full bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors shadow-md">
+                                    <i data-lucide="download" class="h-4 w-4 inline-block mr-1"></i>
+                                    Ejecutar y Descargar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-2 p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <h2 class="text-lg font-semibold mb-4">Tendencia de Ventas (Últimos 6 meses)</h2>
+                            <div class="h-80 flex items-center justify-center text-gray-400 border border-dashed rounded-lg bg-gray-50/50 relative">
+                                <svg class="w-full h-full p-6" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g transform="translate(0, 100) scale(1, -1)">
+                                        <rect x="0" y="0" width="100" height="1" fill="#e5e7eb" transform="scale(1, -1) translate(0, -100)"/>
+
+                                        <rect x="5" y="0" width="10" height="27.7" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Ene: $5k"/>
+                                        <rect x="22" y="0" width="10" height="44.4" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Feb: $8k"/>
+                                        <rect x="39" y="0" width="10" height="66.6" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Mar: $12k"/>
+                                        <rect x="56" y="0" width="10" height="55.5" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Abr: $10k"/>
+                                        <rect x="73" y="0" width="10" height="83.3" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="May: $15k"/>
+                                        <rect x="90" y="0" width="10" height="100" fill="#C9A664" class="transition-all duration-500 ease-in-out hover:opacity-75" title="Jun: $18k"/>
+                                    </g>
+                                </svg>
+                            </div>
+                            
+                            <div class="mt-4 grid grid-cols-2 text-sm gap-y-2">
+                                <p class="text-gray-500">Periodo Analizado:</p>
+                                <p class="font-medium text-right">Ene 2025 - Jun 2025</p>
+                                
+                                <p class="text-gray-500">Venta Total (Periodo):</p>
+                                <p class="font-medium text-right text-green-600 text-lg">$68,000.00</p>
+                                
+                                <p class="text-gray-500">Crecimiento (Marzo a Junio):</p>
+                                <p class="font-bold text-right text-green-500 flex items-center justify-end">
+                                    <i data-lucide="trending-up" class="h-4 w-4 mr-1"></i> 
+                                    +50%
+                                </p>
+                                
+                                <p class="text-gray-500">Producto más vendido:</p>
+                                <p class="font-medium text-right">Tote Bag Clásico (1200 unidades)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="usersView" data-title="Configuración" class="hidden view-section">
+                    <h1 class="text-3xl font-bold text-gray-800 mb-6">Configuración del Sistema</h1>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                        <nav class="lg:col-span-1 space-y-2 p-4 bg-white border rounded-xl shadow-sm h-min">
+                            <h2 class="text-lg font-semibold mb-2">Ajustes</h2>
+                            <button tabindex="0" class="focus-ring w-full text-left flex items-center gap-3 px-3 py-2 rounded bg-gray-100 text-gray-900 font-medium transition-colors">
+                                <i data-lucide="shield" class="h-4 w-4"></i>
+                                <span>Usuarios y Roles</span>
+                            </button>
+                            <button tabindex="0" class="focus-ring w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 transition-colors">
+                                <i data-lucide="archive" class="h-4 w-4"></i>
+                                <span>Inventario (SKUs)</span>
+                            </button>
+                            <button tabindex="0" class="focus-ring w-full text-left flex items-center gap-3 px-3 py-2 rounded hover:bg-gray-100 text-gray-600 transition-colors">
+                                <i data-lucide="dollar-sign" class="h-4 w-4"></i>
+                                <span>Moneda e Impuestos</span>
+                            </button>
+                        </nav>
+                        
+                        <div class="lg:col-span-3 p-6 bg-white border border-gray-200 rounded-xl shadow-sm">
+                            <h2 class="text-2xl font-semibold mb-4">Gestión de Usuarios y Roles</h2>
+                            
+                            <div class="flex items-center justify-between mb-4">
+                                <input type="text" tabindex="0" placeholder="Buscar usuario..." class="focus-ring border rounded px-3 py-2 text-sm max-w-xs">
+                                <button tabindex="0" class="focus-ring bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-700 transition-colors">
+                                    <i data-lucide="user-plus" class="h-4 w-4 inline-block mr-1"></i>
+                                    Añadir Usuario
+                                </button>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-sm whitespace-nowrap">
+                                    <thead class="text-xs text-gray-500 uppercase bg-gray-50">
+                                        <tr>
+                                            <th class="py-3 px-4">Nombre</th>
+                                            <th class="py-3 px-4">Email</th>
+                                            <th class="py-3 px-4">Rol</th>
+                                            <th class="py-3 px-4">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-gray-100">
+                                        <tr>
+                                            <td class="py-3 px-4 font-medium">Demo Admin</td>
+                                            <td class="py-3 px-4">admin@tritote.ni</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700">Administrador</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Editar</button>
+                                                <button tabindex="0" class="focus-ring text-red-500 hover:text-red-700 text-xs p-1 rounded ml-2">Eliminar</button>
+                                            </td>
+                                        </tr>
+                                        <tr class="bg-gray-50">
+                                            <td class="py-3 px-4 font-medium">Vendedor 1</td>
+                                            <td class="py-3 px-4">vendedor1@tritote.ni</td>
+                                            <td class="py-3 px-4">
+                                                <span class="inline-flex items-center rounded-full bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">Ventas</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <button tabindex="0" class="focus-ring text-blue-500 hover:text-blue-700 text-xs p-1 rounded">Editar</button>
+                                                <button tabindex="0" class="focus-ring text-red-500 hover:text-red-700 text-xs p-1 rounded ml-2">Eliminar</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="../javascript/main.js"></script>
+    
+</body>
+</html>
